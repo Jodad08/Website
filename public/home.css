@@ -1,4 +1,4 @@
-/* Prototype: stacking columns + black-and-white masonry. Square corners throughout. */
+/* Homepage: stacking columns + black-and-white masonry. Square corners throughout. */
 @font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2-variations"), url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
@@ -38,6 +38,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 
+.me-h { margin: 0; font-size: inherit; }
 .me {
   display: flex; flex-direction: column; text-decoration: none;
   font-weight: 800; font-stretch: 62%; font-size: 64px; line-height: 0.86; letter-spacing: -0.01em; text-transform: uppercase;

@@ -22,67 +22,35 @@
 }
 
 :root {
-  /* Palette sampled from a Barbican Estate photo at dusk: slate-blue sky,
-     board-marked concrete, planter greenery. Sage/moss is the one accent. */
-  --bg: #e9edef;
-  --surface: #f5f7f8;
-  --surface-2: #dde3e6;
-  --ink: #161b18;
-  --muted: #53605e;
-  --line: #cfd6da;
-  --accent: #3d6a43;
-  --on-accent: #f2f5f1;
-  --shadow: 0 1px 2px rgb(22 27 24 / 0.06), 0 12px 32px -12px rgb(40 55 60 / 0.22);
-  --nav-bg: rgb(233 237 239 / 0.78);
+  /* Black and white, one orange accent. Matches the homepage. */
+  --bg: #0a0a0a;
+  --surface: #121212;
+  --surface-2: #1c1c1c;
+  --ink: #ebebe7;
+  --muted: #85857f;
+  --line: #262626;
+  --accent: #ff4f00;
+  --on-accent: #0a0a0a;
+  --shadow: none;
+  --nav-bg: rgb(10 10 10 / 0.82);
 
   --font: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --hero-ink: #eef1f2;
-  --logo: url("/img/logo-black.png");
-  --hero-accent: #8fb08a;
+  --logo: url("/img/logo-white.png");
+  --hero-accent: #ff4f00;
 
-  --r: 7px;
+  --r: 0px;
   --gutter: clamp(16px, 4vw, 40px);
   --section: clamp(72px, 10vw, 128px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #121614;
-    --surface: #1b201d;
-    --surface-2: #232a26;
-    --ink: #e3e8e6;
-    --muted: #9aa6a8;
-    --line: #2c3430;
-    --accent: #8fb08a;
-    --on-accent: #101410;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
-    --nav-bg: rgb(18 22 20 / 0.72);
-    --logo: url("/img/logo-white.png");
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #121614;
-  --surface: #1b201d;
-  --surface-2: #232a26;
-  --ink: #e3e8e6;
-  --muted: #9aa6a8;
-  --line: #2c3430;
-  --accent: #8fb08a;
-  --on-accent: #101410;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -12px rgb(0 0 0 / 0.6);
-  --nav-bg: rgb(18 22 20 / 0.72);
-  --logo: url("/img/logo-white.png");
   color-scheme: dark;
 }
 
 /* ---------- base ---------- */
 
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   margin: 0;
@@ -176,6 +144,10 @@ h3 { font-size: 1.15rem; line-height: 1.25; font-weight: 800; letter-spacing: -0
   transition: transform 0.4s var(--ease), opacity 0.2s;
 }
 .brand:hover .brand-logo { transform: translateY(-1px) rotate(-4deg); }
+/* Text wordmark, same as the homepage sidebar. */
+.brand-name { font-weight: 800; font-stretch: 62%; font-size: 26px; line-height: 1; letter-spacing: -0.01em; text-transform: uppercase; color: var(--ink); }
+.brand-name span { color: var(--accent); }
+.nav-links a[aria-current="page"] { color: var(--ink); }
 .nav-links { display: flex; gap: 4px; }
 .nav-links a {
   display: block; padding: 8px 12px; border-radius: 8px;
@@ -579,7 +551,7 @@ h3 { font-size: 1.15rem; line-height: 1.25; font-weight: 800; letter-spacing: -0
 }
 
 @media (max-width: 480px) {
-  .nav-links li:has(a[href$="#about"]) { display: none; }
+  .nav-links li:has(a[href$="#story"]) { display: none; }
 }
 
 @media (max-width: 380px) {
@@ -590,7 +562,7 @@ h3 { font-size: 1.15rem; line-height: 1.25; font-weight: 800; letter-spacing: -0
 
 .notfound { min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 20px; }
 .notfound .notfound-code { font: 600 clamp(6rem, 26vw, 16rem)/0.8 var(--font); font-stretch: 62%; color: var(--accent); }
-.notfound h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.1; }
+.notfound h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; font-stretch: 62%; text-transform: uppercase; line-height: 0.95; }
 .notfound p { color: var(--muted); max-width: 44ch; }
 .notfound p a { color: var(--ink); text-underline-offset: 3px; }
 .notfound .btn { margin-top: 12px; }
@@ -608,10 +580,12 @@ h3 { font-size: 1.15rem; line-height: 1.25; font-weight: 800; letter-spacing: -0
 .post-back:hover .i { transform: rotate(180deg) translateX(3px); }
 .post h1 {
   margin-top: 28px;
-  font-size: clamp(2.2rem, 5.4vw, 3.4rem);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.8rem, 7vw, 4.6rem);
+  font-weight: 800;
+  font-stretch: 62%;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 .post-meta { margin-top: 16px; font: 500 13px/1.4 var(--mono); color: var(--muted); }

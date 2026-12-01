@@ -12,6 +12,9 @@
 /img/*
   Cache-Control: public, max-age=86400
 
+/media/*
+  Cache-Control: public, max-age=86400
+
 /*.css
   Cache-Control: public, max-age=0, must-revalidate
 
