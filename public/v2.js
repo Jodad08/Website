@@ -1,6 +1,4 @@
 (function () {
-  var root = document.documentElement;
-
   // Live Bay Area clock.
   var clock = document.querySelector('[data-clock]');
   if (clock) {
@@ -8,20 +6,6 @@
     var tick = function () { clock.textContent = fmt.format(new Date()); };
     tick(); setInterval(tick, 15000);
   }
-
-  // Color scheme swatches (prototype only).
-  var swatches = document.querySelectorAll('[data-scheme]');
-  var mark = function () {
-    swatches.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.scheme === root.dataset.scheme)); });
-  };
-  swatches.forEach(function (b) {
-    b.addEventListener('click', function () {
-      root.dataset.scheme = b.dataset.scheme;
-      try { localStorage.setItem('scheme', b.dataset.scheme); } catch (e) {}
-      mark();
-    });
-  });
-  mark();
 
   // Stacking panel: picking a tile or link opens its page beside the sidebar.
   var shell = document.querySelector('[data-shell]');

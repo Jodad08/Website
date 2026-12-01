@@ -1,27 +1,11 @@
-/* Prototype: stacking columns + tinted masonry. Square corners throughout. */
+/* Prototype: stacking columns + black-and-white masonry. Square corners throughout. */
 @font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2-variations"), url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
-/* Five schemes pulled from the Pinterest boards. --tint colors the photos. */
-:root, [data-scheme="tungsten"] { /* lamplight on walnut */
-  --bg: #0b0a08; --panel: #12100c; --ink: #f0e8da; --muted: #8f8474; --line: #2a241c;
-  --accent: #ff9b2f; --tint: #ff8a1f;
-}
-[data-scheme="oxblood"] { /* red art on dark walls */
-  --bg: #0a0606; --panel: #120b0a; --ink: #f2e9df; --muted: #9b8a82; --line: #2e1d1b;
-  --accent: #ff4a36; --tint: #9e1d14;
-}
-[data-scheme="club"] { /* club lights, Meteor blue */
-  --bg: #04050a; --panel: #0a0c14; --ink: #eef1ff; --muted: #7f88a6; --line: #1a1f33;
-  --accent: #4d74ff; --tint: #1f3cff;
-}
-[data-scheme="brass"] { /* old money: bottle green and brass */
-  --bg: #060806; --panel: #0c110d; --ink: #ede7d4; --muted: #8b907e; --line: #1d2620;
-  --accent: #d4ad54; --tint: #1f6b3e;
-}
-[data-scheme="concrete"] { /* brutalist: grey on black, one loud orange */
+/* Black and white. Photos go greyscale; one orange accent. */
+:root {
   --bg: #0a0a0a; --panel: #121212; --ink: #ebebe7; --muted: #85857f; --line: #262626;
-  --accent: #ff4f00; --tint: #b9b9b4;
+  --accent: #ff4f00;
 }
 :root {
   --font: "Archivo", ui-sans-serif, system-ui, sans-serif;
@@ -68,14 +52,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font: 500 11.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
 }
 .meta { margin-top: 16px; }
-.schemes { margin-top: 14px; display: flex; gap: 6px; }
-.schemes button { width: 22px; height: 22px; border: 1px solid var(--line); }
-.schemes button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
-.schemes [data-scheme="tungsten"] { background: linear-gradient(135deg, #0b0a08 50%, #ff9b2f 50%); }
-.schemes [data-scheme="oxblood"] { background: linear-gradient(135deg, #0a0606 50%, #ff4a36 50%); }
-.schemes [data-scheme="club"] { background: linear-gradient(135deg, #04050a 50%, #4d74ff 50%); }
-.schemes [data-scheme="brass"] { background: linear-gradient(135deg, #1f6b3e 50%, #d4ad54 50%); }
-.schemes [data-scheme="concrete"] { background: linear-gradient(135deg, #7a7a76 50%, #ff4f00 50%); }
 
 /* ---------- the stacked panel ---------- */
 .panel { animation: slide 0.5s var(--ease); }
@@ -95,21 +71,16 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .story p { margin-top: 4px; font-size: 15.5px; line-height: 1.5; }
 .list li { display: flex; flex-direction: column-reverse; gap: 4px; font-size: 17px; line-height: 1.35; }
 
-/* ---------- tinted masonry ---------- */
+/* ---------- black-and-white masonry ---------- */
 .grid { columns: 3 240px; column-gap: var(--gap); padding: var(--gap); }
 .stacked .grid { columns: 2 220px; }
 .pin {
   position: relative; display: block; margin-bottom: var(--gap); break-inside: avoid;
   overflow: hidden; background: var(--panel); color: #fff; text-decoration: none; isolation: isolate;
 }
-/* Tint: photos go monochrome in the scheme color; hover shows the real thing. */
+/* Photos sit in black and white; hover shows the real colors. */
 .pin img, .pin video { filter: grayscale(1) contrast(1.15) brightness(0.9); transition: filter 0.5s, transform 0.8s var(--ease); }
-.pin::after {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: var(--tint); mix-blend-mode: multiply; transition: opacity 0.5s;
-}
 .pin:hover img, .pin:hover video, .pin:focus-visible img, .pin:focus-visible video, .pin.on img, .pin.on video { filter: none; transform: scale(1.02); }
-.pin:hover::after, .pin:focus-visible::after, .pin.on::after { opacity: 0; }
 .pin.on { outline: 2px solid var(--accent); outline-offset: -2px; }
 
 .cap {
@@ -124,7 +95,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .pin:hover .cap, .pin:focus-visible .cap, .pin.on .cap { opacity: 1; transform: none; }
 }
 
-/* Marketing Meteor: the drifting blue glow from its homepage hero. Not tinted. */
+/* Marketing Meteor: the drifting blue glow from its homepage hero. */
 .meteor { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
 .meteor::before {
   content: ""; position: absolute; inset: -40%;
