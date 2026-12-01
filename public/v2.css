@@ -51,7 +51,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .meta, .kick, .story span, .list span, .close {
   font: 500 11.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
 }
-.meta { margin-top: 16px; }
+.meta { margin-top: 16px; display: flex; justify-content: space-between; gap: 12px; }
+.meta a { text-decoration: none; }
+.meta a:hover { color: var(--accent); }
 
 /* ---------- the stacked panel ---------- */
 .panel { animation: slide 0.5s var(--ease); }
@@ -69,6 +71,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .story li, .list li { padding-block: 14px; border-top: 1px solid var(--line); }
 .story span, .list span { display: block; color: var(--accent); }
 .story p { margin-top: 4px; font-size: 15.5px; line-height: 1.5; }
+.sub-project { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sub-project h3 { margin: 0; font-weight: 800; font-stretch: 62%; font-size: 30px; line-height: 1; text-transform: uppercase; }
+.sub-project > p:not(.kick):not(.links) { margin-top: 14px; font-size: 16.5px; line-height: 1.55; }
 .list li { display: flex; flex-direction: column-reverse; gap: 4px; font-size: 17px; line-height: 1.35; }
 
 /* ---------- black-and-white masonry ---------- */
