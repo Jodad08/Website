@@ -104,15 +104,21 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Marketing Meteor: the drifting blue glow from its homepage hero. */
 .meteor { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #000; overflow: hidden; }
+.meteor::before, .meteor::after { content: ""; position: absolute; inset: -50%; will-change: transform; }
+/* Two glows sweep past each other so the motion reads even in greyscale. */
 .meteor::before {
-  content: ""; position: absolute; inset: -40%;
   background:
-    radial-gradient(40% 35% at 70% 20%, rgb(30 70 255 / 0.75), transparent 70%),
-    radial-gradient(35% 40% at 15% 70%, rgb(20 50 220 / 0.6), transparent 70%);
-  animation: drift 9s ease-in-out infinite alternate;
+    radial-gradient(32% 28% at 68% 30%, rgb(90 130 255 / 0.95), rgb(40 80 255 / 0.5) 45%, transparent 72%),
+    radial-gradient(26% 30% at 22% 72%, rgb(60 100 255 / 0.8), transparent 70%);
+  animation: drift 6s ease-in-out infinite alternate;
 }
-@keyframes drift { to { transform: translate(18%, 10%) rotate(8deg); } }
-.meteor-word { position: relative; font-size: 34px; font-weight: 300; letter-spacing: -0.02em; color: #fff; }
+.meteor::after {
+  background: radial-gradient(22% 22% at 40% 45%, rgb(150 180 255 / 0.55), transparent 70%);
+  animation: drift-back 7.5s ease-in-out infinite alternate;
+}
+@keyframes drift { from { transform: translate(-14%, -8%) rotate(-6deg); } to { transform: translate(16%, 12%) rotate(10deg); } }
+@keyframes drift-back { from { transform: translate(18%, 10%); } to { transform: translate(-16%, -12%); } }
+.meteor-word { position: relative; z-index: 1; font-size: 34px; font-weight: 300; letter-spacing: -0.02em; color: #fff; }
 
 /* ---------- desktop: the grid fills exactly one screen ---------- */
 /* A fixed 4 x 3 layout sized to the window, so every tile shows without
@@ -161,5 +167,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .cap .sub { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .shell, .panel, .pin img, .pin video, .cap, .meteor::before { transition: none !important; animation: none !important; }
+  .shell, .panel, .pin img, .pin video, .cap, .meteor::before, .meteor::after { transition: none !important; animation: none !important; }
 }
