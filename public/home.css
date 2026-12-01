@@ -1,4 +1,4 @@
-/* Prototype: stacking columns + black-and-white masonry. Square corners throughout. */
+/* Homepage: stacking columns + black-and-white masonry. Square corners throughout. */
 @font-face { font-family: "Archivo"; src: url("/fonts/archivo.woff2") format("woff2-variations"), url("/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
@@ -38,6 +38,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
 
+.me-h { margin: 0; font-size: inherit; }
 .me {
   display: flex; flex-direction: column; text-decoration: none;
   font-weight: 800; font-stretch: 62%; font-size: 64px; line-height: 0.86; letter-spacing: -0.01em; text-transform: uppercase;
@@ -51,7 +52,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .meta, .kick, .story span, .list span, .close {
   font: 500 11.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
 }
-.meta { margin-top: 16px; }
+.meta { margin-top: 16px; display: flex; justify-content: space-between; gap: 12px; }
+.meta a { text-decoration: none; }
+.meta a:hover { color: var(--accent); }
 
 /* ---------- the stacked panel ---------- */
 .panel { animation: slide 0.5s var(--ease); }
@@ -69,6 +72,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .story li, .list li { padding-block: 14px; border-top: 1px solid var(--line); }
 .story span, .list span { display: block; color: var(--accent); }
 .story p { margin-top: 4px; font-size: 15.5px; line-height: 1.5; }
+.sub-project { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); }
+.sub-project h3 { margin: 0; font-weight: 800; font-stretch: 62%; font-size: 30px; line-height: 1; text-transform: uppercase; }
+.sub-project > p:not(.kick):not(.links) { margin-top: 14px; font-size: 16.5px; line-height: 1.55; }
 .list li { display: flex; flex-direction: column-reverse; gap: 4px; font-size: 17px; line-height: 1.35; }
 
 /* ---------- black-and-white masonry ---------- */
