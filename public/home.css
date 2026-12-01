@@ -114,6 +114,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @keyframes drift { to { transform: translate(18%, 10%) rotate(8deg); } }
 .meteor-word { position: relative; font-size: 34px; font-weight: 300; letter-spacing: -0.02em; color: #fff; }
 
+/* ---------- desktop: the grid fills exactly one screen ---------- */
+/* A fixed 4 x 3 layout sized to the window, so every tile shows without
+   scrolling. Photos crop to their cells. Phones keep the scrolling columns. */
+@media (min-width: 901px) {
+  .grid {
+    columns: auto; height: 100dvh; position: sticky; top: 0;
+    display: grid; gap: var(--gap);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      "hermie  bmw   meteor story"
+      "hermie  bmw   hack   writing"
+      "reading sound hack   photos";
+  }
+  .stacked .grid { columns: auto; }
+  .grid .pin { margin: 0; min-height: 0; }
+  .grid .pin img, .grid .pin video { width: 100%; height: 100%; object-fit: cover; }
+  .grid .meteor { aspect-ratio: auto; height: 100%; }
+  [data-area="hermie"] { grid-area: hermie; } [data-area="bmw"] { grid-area: bmw; }
+  [data-area="meteor"] { grid-area: meteor; } [data-area="story"] { grid-area: story; }
+  [data-area="hack"] { grid-area: hack; } [data-area="writing"] { grid-area: writing; }
+  [data-area="reading"] { grid-area: reading; } [data-area="sound"] { grid-area: sound; }
+  [data-area="photos"] { grid-area: photos; }
+  .cap { padding: 40px 14px 12px; }
+  .cap strong { font-size: clamp(18px, 1.6vw, 24px); }
+  .cap .sub { font-size: 13px; }
+  .meteor-word { font-size: clamp(22px, 2.2vw, 32px); }
+}
+
 /* ---------- small screens: one column, panel becomes a sheet ---------- */
 @media (max-width: 900px) {
   .shell, .shell.stacked { display: block; }
