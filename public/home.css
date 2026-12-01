@@ -128,7 +128,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
       "hermie  bmw   hack   writing"
       "reading sound hack   photos";
   }
-  .stacked .grid { columns: auto; }
   .grid .pin { margin: 0; min-height: 0; }
   .grid .pin img, .grid .pin video { width: 100%; height: 100%; object-fit: cover; }
   .grid .meteor { aspect-ratio: auto; height: 100%; }
@@ -141,6 +140,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .cap strong { font-size: clamp(18px, 1.6vw, 24px); }
   .cap .sub { font-size: 13px; }
   .meteor-word { font-size: clamp(22px, 2.2vw, 32px); }
+
+  /* With a panel open the grid is too narrow to fit one screen, so it goes
+     back to scrolling columns with each tile at its natural shape. */
+  .stacked .grid { display: block; height: auto; position: static; columns: 2 220px; column-gap: var(--gap); }
+  .stacked .grid .pin { margin-bottom: var(--gap); }
+  .stacked .grid .pin img, .stacked .grid .pin video { height: auto; object-fit: fill; }
+  .stacked .grid .meteor { aspect-ratio: 4 / 3; height: auto; }
 }
 
 /* ---------- small screens: one column, panel becomes a sheet ---------- */
