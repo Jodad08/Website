@@ -23,9 +23,9 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=f93dc7519b">
+<link rel="stylesheet" href="/styles.css?v=9dd868a6f3">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})();</script>
-<script src="/main.js?v=e974752efe" defer></script>
+<script src="/main.js?v=be9640b55d" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -190,18 +190,22 @@
     <p class="more reveal"><a class="link-arrow" href="/writing">More writing<svg class="i" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></a></p>
   </section>
 
-  <section id="about" class="story wrap" aria-labelledby="about-title">
-    <h2 id="about-title" class="reveal">My story</h2>
-    <ol class="story-list">
-      <li class="reveal"><span class="story-when">Growing up</span><p>I grew up in Orinda and went to Wagner Ranch, Orinda Intermediate and Miramonte High School. It's a great place to grow up, and I got a world-class education there.</p></li>
-      <li class="reveal"><span class="story-when">COVID</span><p>Stuck at home during the pandemic, I got curious about how computers work. I taught myself Linux from YouTube videos and a lot of failure, and started self-hosting my own servers.</p></li>
-      <li class="reveal"><span class="story-when">Freshman year</span><p>Debian was my everyday operating system, and I was running my own media server and Minecraft server, all self-taught.</p></li>
-      <li class="reveal"><span class="story-when">Sophomore year</span><p>I joined sound crew, which I later ran as Sound Crew Head. That summer I started my most ambitious project yet: a 1982 BMW 635 CSi that had been parked in my neighborhood for 25 years.</p></li>
-      <li class="reveal"><span class="story-when">Junior year</span><p>I wanted to make money and had no idea how. So a friend and I cold-called about 30 local businesses and started <a href="https://marketingmeteor.com" target="_blank" rel="noopener">Marketing Meteor</a>. I also switched to NixOS full time and left water polo after six years for cross country, so I could put more into school.</p></li>
-      <li class="reveal"><span class="story-when">Senior year</span><p>I daily-drove the <a href="/projects/bmw-635">635</a> to school, restarted Marketing Meteor as a boutique web studio and signed two clients, and became Link Crew Commissioner. I also started at NetFusion Consulting, a dental IT company, as an onsite support intern under Hamid Mola, who became my mentor. After graduation they hired me on.</p></li>
-      <li class="reveal"><span class="story-when">Summer 2026</span><p>Onsite at dental offices, I kept seeing the same problem: front desks losing hours to insurance verification. So I built <a href="https://hermie.net" target="_blank" rel="noopener">Hermie</a>, which checks each patient's coverage automatically and writes it straight into the practice's software.</p></li>
-      <li class="reveal"><span class="story-when">Fall 2026</span><p>I started at SF State planning to build a company in the city, and spent my weekends at hackathons. PlanEd took 2nd at SF Hacks, and Quintet came out of Cal Hacks. I met people from everywhere, but I noticed the winners were often decided by branding and prompts more than by the problem being solved. It made me want to go deeper on fundamentals.</p></li>
-      <li class="reveal"><span class="story-when">What's next</span><p>I'm moving to community college to study economics and transfer to a UC, while I keep running Marketing Meteor. This summer I'll be a Digital Strategy intern at Perigon Wealth.</p></li>
+  <section id="about" class="story" aria-labelledby="about-title">
+    <div class="wrap story-head reveal">
+      <h2 id="about-title">My story</h2>
+      <div class="story-nav">
+        <button class="story-btn" type="button" data-story="-1" aria-label="Previous"><svg class="i flip" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+        <button class="story-btn" type="button" data-story="1" aria-label="Next"><svg class="i" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+      </div>
+    </div>
+    <ol class="story-track reveal" tabindex="0" aria-label="My story, scroll sideways">
+      <li class="story-card"><span class="story-when">Growing up</span><ul><li>Grew up in Orinda: Wagner Ranch, Orinda Intermediate, Miramonte</li><li>During COVID, taught myself Linux from YouTube</li><li>Started self-hosting my own servers</li></ul></li>
+      <li class="story-card"><span class="story-when">Freshman & sophomore</span><ul><li>Ran a media server and a Minecraft server</li><li>Joined sound crew, later ran it</li><li>Started restoring a 1982 BMW 635 CSi</li></ul></li>
+      <li class="story-card"><span class="story-when">Junior year</span><ul><li>Cold-called about 30 businesses and started <a href="https://marketingmeteor.com" target="_blank" rel="noopener">Marketing Meteor</a></li><li>Switched to NixOS full time</li><li>Left water polo for cross country</li></ul></li>
+      <li class="story-card"><span class="story-when">Senior year</span><ul><li>Daily-drove the <a href="/projects/bmw-635">635</a> to school</li><li>Signed two web clients</li><li>Link Crew Commissioner</li><li>Interned at NetFusion, hired on after graduation</li></ul></li>
+      <li class="story-card"><span class="story-when">Summer 2026</span><ul><li>Saw dental front desks lose hours to insurance checks</li><li>Built <a href="https://hermie.net" target="_blank" rel="noopener">Hermie</a> to automate them</li></ul></li>
+      <li class="story-card"><span class="story-when">Fall 2026</span><ul><li>Started at SF State</li><li>2nd place at SF Hacks with PlanEd</li><li>Built Quintet at Cal Hacks</li><li>Decided to go deeper on fundamentals</li></ul></li>
+      <li class="story-card"><span class="story-when">What's next</span><ul><li>Economics, transferring to a UC</li><li>Digital Strategy intern at Perigon Wealth</li><li>Still running Marketing Meteor</li></ul></li>
     </ol>
   </section>
 

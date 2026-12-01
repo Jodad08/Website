@@ -45,6 +45,27 @@
     }, { rootMargin: '-64px 0px 0px 0px' }).observe(heroEnd);
   }
 
+  // Story: arrow buttons scroll the card row one card at a time.
+  var track = document.querySelector('.story-track');
+  if (track) {
+    var btns = document.querySelectorAll('[data-story]');
+    var update = function () {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft >= max;
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var card = track.querySelector('.story-card');
+        var step = card ? card.offsetWidth + 16 : track.clientWidth * 0.8;
+        track.scrollBy({ left: step * Number(b.getAttribute('data-story')), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
   // Resume page: print to PDF.
   var printBtn = document.querySelector('[data-print]');
   if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
